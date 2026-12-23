@@ -1,0 +1,681 @@
+/* ======================================= 
+   VARIABLES DE COLOR / TEMA
+   ======================================= */
+   :root {
+    --pink: #ff4081;
+    --light-pink: #ffefef;
+    --white: #ffffff;
+    --black: #000000;
+  
+    /* Opcional: para usar en gradientes */
+    --pink-dark: #e63770; /* Versión más oscura de pink */
+    --pink-light: #ff6a9f; /* Versión más clara de pink */
+  }
+  
+  /* ======================================= 
+     RESETEO BÁSICO
+     ======================================= */
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  
+  /* ======================================= 
+     ESTILO BASE
+     ======================================= */
+  body {
+    font-family: 'Arial', sans-serif;
+    /* Gradiente de fondo suave */
+    background: linear-gradient(135deg, var(--light-pink) 0%, #fff 100%);
+    color: var(--black);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 20px;
+    /* Suave animación al cargar */
+    animation: bodyFadeIn 1s ease-in-out forwards;
+    /* Evita scroll horizontal no deseado */
+    overflow-x: hidden;
+  }
+  
+  /* Opcional: animación de aparicion del body */
+  @keyframes bodyFadeIn {
+    0% {
+      opacity: 0.2;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+  
+  /* ======================================= 
+     NAVBAR / MENÚ PRINCIPAL
+     ======================================= */
+  .main-menu {
+    /* Efecto semitransparente y blur */
+    background-color: var(--pink);
+    padding: 10px 0;
+    text-align: center;
+    position: fixed;
+    top: -80px; /* salimos hacia arriba para animar su entrada */
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    animation: slideDownMenu 1s ease forwards;
+  }
+  
+  /* Animación para que el menú "baje" desde arriba */
+  @keyframes slideDownMenu {
+    0% {
+      top: -80px;
+    }
+    100% {
+      top: 0;
+    }
+  }
+  
+  .home-icon-container {
+    display: inline-block;
+    transition: transform 0.6s ease;
+  }
+  
+  .home-icon-container:hover {
+    /* Efecto rotación en 3D */
+    transform: rotateY(360deg);
+  }
+  
+  .home-icon {
+    width: 40px;
+    height: 40px;
+    margin-right: 0; /* ya no necesitamos margen */
+    cursor: pointer;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+    vertical-align: middle;
+  }
+  
+  .home-icon:hover {
+    transform: scale(1.1);
+    opacity: 0.8;
+  }
+  
+  /* ======================================= 
+     CONTENEDOR PRINCIPAL
+     ======================================= */
+  .container {
+    background-color: var(--white);
+    padding: 20px;
+    border-radius: 15px;
+    width: 100%;
+    max-width: 800px;
+    margin-top: 100px; /* Ajusta para que quede debajo del menú fijo */
+    box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+    animation: fadeInUp 0.7s ease-in-out;
+  }
+  
+  /* Animación de aparición */
+  @keyframes fadeInUp {
+    from {
+      transform: translateY(30px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0px);
+      opacity: 1;
+    }
+  }
+  
+  /* ======================================= 
+     ENCABEZADO 
+     ======================================= */
+  header {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  
+  header h1 {
+    color: var(--pink);
+    font-size: 2.8em; /* Aumentado un poco */
+    position: relative;
+    display: inline-block;
+    /* Pequeño subrayado animado */
+    padding-bottom: 5px;
+    overflow: hidden;
+  }
+  
+  header h1::after {
+    content: "";
+    display: block;
+    width: 0%;
+    height: 4px;
+    background-color: var(--pink);
+    transition: width 1s;
+    margin: 0 auto;
+  }
+  
+  header h1:hover::after {
+    width: 100%;
+  }
+  
+  /* ======================================= 
+     SUBTÍTULOS / TÍTULOS DE SECCIÓN
+     ======================================= */
+  section h2 {
+    color: var(--pink);
+    margin-bottom: 15px;
+    border-bottom: 2px solid var(--pink);
+    display: inline-block;
+    padding-bottom: 5px;
+    font-size: 1.6em; 
+    position: relative;
+  }
+  
+  /* ======================================= 
+     BOTÓN PARA MOSTRAR/OCULTAR FORM
+     ======================================= */
+  .controls {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  
+  #toggle-form-btn {
+    background: linear-gradient(
+      135deg,
+      var(--pink-dark) 0%,
+      var(--pink) 50%,
+      var(--pink-light) 100%
+    );
+    color: var(--white);
+    padding: 14px 30px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  }
+  
+  #toggle-form-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+  }
+  
+  #toggle-form-btn:active {
+    transform: translateY(1px) scale(0.98);
+  }
+  
+  /* ======================================= 
+     FORMULARIO AÑADIR PARTIDO
+     ======================================= */
+  .hidden {
+    display: none;
+  }
+  
+  /* Suave dropDown cuando se muestra */
+  .add-match {
+    background-color: var(--light-pink);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    animation: slideDown 0.4s ease-out;
+    margin-bottom: 30px;
+  }
+  
+  @keyframes slideDown {
+    from {
+      transform: translateY(-10px);
+      opacity: 0.4;
+    }
+    to {
+      transform: translateY(0px);
+      opacity: 1;
+    }
+  }
+  
+  label {
+    display: block;
+    margin-top: 5px;
+    font-size: 1em;
+    font-weight: 600;
+    color: var(--pink-dark);
+  }
+  
+  input[type="text"],
+  select,
+  textarea {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid var(--pink);
+    border-radius: 5px;
+    transition: border-color 0.3s;
+    font-size: 1em;
+    color: var(--black);
+    background: #fff;
+    margin-top: 5px;
+    margin-bottom: 5px;
+
+  }
+  
+  input[type="text"]::placeholder,
+  textarea::placeholder {
+    color: #888;
+    font-size: 0.95em;
+  }
+  
+  input[type="text"]:focus,
+  select:focus,
+  textarea:focus {
+    border-color: var(--pink-dark);
+    outline: none;
+  }
+  
+  button[type="submit"] {
+    background: linear-gradient(
+      135deg,
+      var(--pink-dark),
+      var(--pink)
+    );
+    color: var(--white);
+    padding: 12px 24px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: background-color 0.3s, transform 0.2s, box-shadow 0.3s;
+    margin-top: 10px;
+  }
+  
+  button[type="submit"]:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    transform: translateY(-2px);
+  }
+  
+  button[type="submit"]:active {
+    transform: scale(0.98);
+  }
+  
+  /* ======================================= 
+     SCOREBOARD
+     ======================================= */
+  .scoreboard {
+    margin-bottom: 25px;
+  }
+  
+  .scoreboard .scores {
+    display: flex;
+    justify-content: space-around;
+    gap: 20px;
+  }
+  
+  .score-card {
+    position: relative;
+    background-color: var(--white);
+    border: 2px solid var(--pink);
+    border-radius: 10px;
+    padding: 25px;
+    width: 45%;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    display: flex;
+    align-items: center;
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+    font-size: 1.1em;
+    /* Efecto de perspectiva en hover */
+    transform-style: preserve-3d;
+  }
+  
+  .score-card:hover {
+    transform: rotateY(10deg) translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  }
+  
+  .score-icon {
+    margin-right: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .score-icon img {
+    border-radius: 50%;
+    object-fit: cover;
+    width: 100px;
+    height: 100px;
+    /* Opcional: animación cuando la imagen aparezca (solo visible en la 1ª carga) */
+    animation: fadeInImage 1s ease;
+  }
+  
+  @keyframes fadeInImage {
+    0% {
+      opacity: 0;
+      transform: scale(0.8);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  
+  .score-info h3 {
+    margin-bottom: 10px;
+    color: var(--black);
+    font-size: 1.5em;
+  }
+  
+  .score-info p {
+    margin-bottom: 5px;
+    font-size: 1.2em;
+  }
+  
+  /* ======================================= 
+     LISTA DE PARTIDOS
+     ======================================= */
+  .match-list {
+    margin-bottom: 30px;
+  }
+  
+  .match-list #matches {
+    max-height: 300px;
+    overflow-y: auto;
+    /* Scrollbar personalizado */
+    scrollbar-width: thin; /* Firefox */
+    scrollbar-color: var(--pink) var(--white); /* Firefox */
+  }
+  
+  /* Chrome, Edge, Safari */
+  .match-list #matches::-webkit-scrollbar {
+    width: 8px;
+  }
+  .match-list #matches::-webkit-scrollbar-track {
+    background: var(--light-pink);
+    border-radius: 4px;
+  }
+  .match-list #matches::-webkit-scrollbar-thumb {
+    background-color: var(--pink);
+    border-radius: 4px;
+    border: 1px solid var(--light-pink);
+  }
+  
+  .match {
+    background-color: var(--light-pink);
+    padding: 10px;
+    border-left: 5px solid var(--pink);
+    margin-bottom: 10px;
+    border-radius: 5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    animation: fadeInUpMatch 0.5s ease-out;
+    transition: transform 0.3s;
+  }
+  
+  @keyframes fadeInUpMatch {
+    from {
+      opacity: 0;
+      transform: translateY(15px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .match:hover {
+    transform: translateY(-3px);
+  }
+  
+  .match-details {
+    flex-grow: 1;
+  }
+  
+  .match-details h3 {
+    margin-bottom: 5px;
+    color: var(--black);
+    font-size: 1.5em;
+  }
+  
+  .match-details p {
+    margin-bottom: 3px;
+    display: flex;
+    align-items: center;
+    font-size: 1.1em;
+  }
+  
+  .match-details .label {
+    font-weight: 600;
+    color: var(--pink-dark);
+    margin-right: 5px;
+    font-size: 1em;
+  }
+  
+  /* Ganador con corona */
+  .winner-crown {
+    color: var(--pink); 
+    margin-left: 2px;
+    transform: translateY(0.1em) scale(1.25);
+  }
+  
+  /* ======================================= 
+     BOTÓN ELIMINAR
+     ======================================= */
+  .delete-btn {
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    font-size: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    transition: transform 0.2s;
+  }
+  
+  .delete-btn svg {
+    fill: var(--pink);
+    width: 24px;
+    height: 24px;
+    transition: fill 0.3s;
+  }
+  
+  .delete-btn:hover svg {
+    fill: var(--black);
+  }
+  
+  .delete-btn:active {
+    transform: scale(0.9);
+  }
+  
+  /* ======================================= 
+     MEDIA QUERIES / RESPONSIVE
+     ======================================= */
+  
+  /* --- Tablets en horizontal (max-width: 1024px) --- */
+  @media (max-width: 1024px) {
+    .scoreboard .scores {
+      flex-direction: row;
+      justify-content: space-around;
+      gap: 20px;
+    }
+    .score-card {
+      width: 45%;
+    }
+  }
+  
+  /* --- Tablets y smartphones en horizontal (max-width: 768px) --- */
+  @media (max-width: 768px) {
+    .scoreboard .scores {
+      flex-direction: column;
+      align-items: center;
+      gap: 15px;
+    }
+    .score-card {
+      width: 80%;
+      padding: 20px;
+    }
+    .controls {
+      margin-bottom: 15px;
+    }
+    #toggle-form-btn {
+      width: 80%;
+      padding: 12px 0;
+      font-size: 1em;
+    }
+    .add-match {
+      padding: 15px;
+    }
+    .match-list #matches {
+      max-height: 250px;
+    }
+    .match {
+      flex-direction: row;
+      align-items: center;
+    }
+    .delete-btn {
+      margin-left: 10px;
+    }
+    .container {
+      padding: 15px;
+      border-radius: 10px;
+      width: 95%;
+      margin-top: 90px;
+    }
+  }
+  
+  /* --- Smartphones en vertical (max-width: 480px) --- */
+  @media (max-width: 480px) {
+    .container {
+      padding: 15px;
+      border-radius: 10px;
+      width: 95%;
+      margin-top: 80px;
+    }
+  
+    .main-menu {
+      padding: 5px 0;
+    }
+  
+    .home-icon {
+      width: 30px;
+      height: 30px;
+    }
+  
+    header h1 {
+      font-size: 2em;
+    }
+  
+    section h2 {
+      font-size: 1.3em;
+      padding-bottom: 3px;
+    }
+  
+    .score-card {
+      width: 100%;
+    }
+  
+    .score-icon img {
+      width: 80px;
+      height: 80px;
+    }
+  
+    .score-info h3 {
+      font-size: 1.3em;
+    }
+  
+    .score-info p {
+      font-size: 1em;
+    }
+  
+    .controls {
+      margin-bottom: 10px;
+    }
+    #toggle-form-btn {
+      width: 100%;
+      padding: 10px 0;
+      font-size: 0.95em;
+    }
+  
+    .form-group {
+      margin-bottom: 12px;
+    }
+  
+    input[type="text"],
+    select,
+    textarea {
+      padding: 8px;
+      font-size: 0.9em;
+    }
+  
+    button[type="submit"] {
+      width: 100%;
+      padding: 10px 0;
+      font-size: 1em;
+    }
+  
+    .match-list #matches {
+      max-height: 200px;
+    }
+  
+    .match {
+      padding: 8px;
+      flex-direction: row;
+    }
+  
+    .match-details {
+      flex-grow: 1;
+    }
+  
+    .match-details h3 {
+      font-size: 1.1em;
+    }
+  
+    .match-details p {
+      font-size: 0.85em;
+    }
+  
+    .winner-crown {
+      transform: translateY(0.24em) scale(1);
+    }
+  }
+  
+  /* --- Ajustes generales para pantallas pequeñas --- */
+  @media (max-width: 768px) {
+    body {
+      padding: 10px;
+    }
+  }
+  @media (max-width: 480px) {
+    body {
+      padding: 5px;
+    }
+  }
+  
+  @media (hover: none), (pointer: coarse) {
+    /* Aquí sobreescribes todos los :hover que quieras anular en móvil */
+    .home-icon-container:hover {
+      transform: none !important;
+    }
+    .home-icon:hover {
+      transform: none !important;
+      opacity: 1 !important;
+    }
+    #toggle-form-btn:hover {
+      transform: none !important;
+      box-shadow: none !important;
+    }
+    .score-card:hover {
+      transform: none !important;
+      box-shadow: none !important;
+    }
+    .match:hover {
+      transform: none !important;
+    }
+    .delete-btn:hover svg {
+      fill: var(--pink) !important;
+    }
+  }
+  
+.score-icon .inicial{display:flex;align-items:center;justify-content:center;width:80px;height:80px;border-radius:50%;background:#2f6fde;color:#fff;font-size:34px;font-weight:700}
